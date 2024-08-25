@@ -10,7 +10,6 @@ edition = "2021"
 "jni_cliches" = { path = "../../../src/embroidery/jni_cliches" }
 embroidery-stitcher = { path = "../../../src/embroidery/stitcher" }
 "image" = "0.21.2"
-jni_boilerplate = { path = "../../../src/jni_boilerplate/jni_boilerplate" }
-jni_boilerplate_helper = { path = "../../../src/jni_boilerplate/jni_boilerplate_helper" }
+#jni_boilerplate = { path = "../../../src/jni_boilerplate/jni_boilerplate" }
+#jni_boilerplate_helper = { path = "../../../src/jni_boilerplate/jni_boilerplate_helper" }
 embroidery-svg = { path = "../../../src/embroidery/embroidery-svg" }
-jni = "0.20"
