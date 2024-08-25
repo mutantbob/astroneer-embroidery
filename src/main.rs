@@ -53,7 +53,7 @@ pub fn main() -> Result<(), Box<dyn Error>> {
 }
 
 fn image_path(fname: &str) -> String {
-    format!("/home/thoth/art/2024/astroneer-embroidery/images/{}", fname)
+    format!("/home/thoth/art/2024/astroneer-embroidery/images/{fname}",)
 }
 
 fn sylva_stitcher(
@@ -499,16 +499,16 @@ fn glacio_stitcher(
     Ok(())
 }
 
+#[allow(clippy::cast_possible_truncation)]
 fn my_stitcher_closure<'f>(
     env: &mut AttachGuard<'f>,
     svg_path: &str,
     erode: i32,
 ) -> Result<SVGStitchableDocument<'f, 'f>, Box<dyn Error>> {
-    use std::ops::DerefMut;
     let y_scale: f32 = 0.27;
 
-    let doc = ParsedSVGThingy::toSVGDoc(env.deref_mut(), svg_path)?;
-    let svg = ParsedSVGThingy::new(env.deref_mut(), &doc)?;
+    let doc = ParsedSVGThingy::toSVGDoc(env, svg_path)?;
+    let svg = ParsedSVGThingy::new(env, &doc)?;
 
     let diam_mm = 100.0;
     let ncols = (diam_mm / y_scale).floor() as i32; // XXX
@@ -532,6 +532,7 @@ fn my_stitcher_closure<'f>(
     })
 }
 
+#[must_use]
 pub fn rotated((x, y): (f32, f32), theta: f32) -> (f32, f32) {
     let sin_t = theta.sin();
     let cos_t = theta.cos();
@@ -546,51 +547,9 @@ pub fn rotated((x, y): (f32, f32), theta: f32) -> (f32, f32) {
     (x2, y2)
 }
 
-/*
-#[allow(clippy::too_many_arguments)]
-fn stitches_for<'a>(
-    env: &mut JNIEnv<'a>,
-    svg: &ParsedSVGThingy<'a>,
-    ncols: i32,
-    nrows: i32,
-    pitch: f32,
-    erode: i32,
-    theta_cw: f32,
-    svg_element_name: &str,
-    prev_xy: Option<(f32, f32)>,
-) -> Result<Vec<(f32, f32)>, Box<dyn Error>> {
-    let (rtr, xform) = transform_for_me(env, ncols, nrows, theta_cw)?;
-    let rgbs = svg.pixelsWhatever(&rtr, svg_element_name, erode, &xform)?;
-    let rgbs = transmute_i8_to_u8(&rgbs);
-
-    let svg_id = "astroneer";
-    let restrict_l2r = None;
-
-    let ppm_name = format!("/tmp/embroidery/{}.ppm", svg_id);
-    println!("saving {}", ppm_name);
-    let _ = save_as_PPM(ncols, nrows, &rgbs, &ppm_name);
-
-    let mut stitch_points = Vec::new();
-    let plan: StitchFillPlan = StitchFillPlan::tatami(pitch, 4.0);
-    println!("ALPHA");
-    filler::image_to_stitches4(
-        &mut stitch_points,
-        &BoolImage::equals(&RGBImage::new(ncols, nrows, rgbs), (0, 0, 255)),
-        &plan,
-        pitch,
-        prev_xy,
-        restrict_l2r,
-        true,
-    );
-
-    let stitch_points: Vec<_> = stitch_points
-        .iter()
-        .map(rtr.unrotator(pitch, pitch)?)
-        .collect();
-    Ok(stitch_points)
-}
-*/
-
+/// # Errors
+///
+/// if the file I/O calls malfunction, they get propagated.
 pub fn simple_stitcher(basename: &str) -> Result<EmbroideryStitcher, std::io::Error> {
     let mut es: EmbroideryStitcher = EmbroideryStitcher::new(
         vec![
@@ -601,7 +560,7 @@ pub fn simple_stitcher(basename: &str) -> Result<EmbroideryStitcher, std::io::Er
             ThreadColor::new(0, 0, 0, 0, "black"),
             ThreadColor::new(0, 255, 0, 0, "red"),
         ],
-        &format!("{}.csv", basename),
+        &format!("{basename}.csv",),
     )?;
     es.set_svg_auto()?;
     Ok(es)
