@@ -31,8 +31,6 @@ version = "0.1.0"
 dependencies = [
  "embroidery-stitcher",
  "embroidery-svg",
- "filler",
- "image",
  "jni_cliches",
 ]
 
@@ -141,10 +139,12 @@ version = "0.1.0"
 
 [[package]]
 name = "embroidery-svg"
-version = "0.1.0"
+version = "0.3.0"
 dependencies = [
+ "filler",
  "jni_boilerplate",
  "jni_boilerplate_helper",
+ "maybe-owned",
 ]
 
 [[package]]
@@ -342,7 +342,7 @@ dependencies = [
 
 [[package]]
 name = "jni_cliches"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "filler",
  "image",
@@ -391,6 +391,12 @@ name = "lzw"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d947cbb889ed21c2a84be6ffbaebf5b4e0f4340638cba0444907e38b56be084"
+
+[[package]]
+name = "maybe-owned"
+version = "0.3.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4facc753ae494aeb6e3c22f839b158aebd4f9270f55cd3c79906c45476c47ab4"
 
 [[package]]
 name = "memchr"
