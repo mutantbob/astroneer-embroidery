@@ -511,25 +511,20 @@ fn my_stitcher_closure<'f>(
     let svg = ParsedSVGThingy::new(env, &doc)?;
 
     let diam_mm = 100.0;
-    let ncols = (diam_mm / y_scale).floor() as i32; // XXX
-    let nrows = (diam_mm / y_scale).floor() as i32; // XXX
 
     let pitch = y_scale;
 
-    let transform_factory = TransformFactory {
-        ncols,
-        nrows,
-        svg_width: 500.0,
-        svg_height: 500.0,
-    };
-    Ok(SVGStitchableDocument {
-        svg: svg.into(),
+    let transform_factory =
+        TransformFactory::scaled(pitch, y_scale, 500.0, 500.0, diam_mm, diam_mm);
+
+    Ok(SVGStitchableDocument::new(
+        svg,
         pitch,
         erode,
         transform_factory,
-        stitch_fill_plan: StitchFillPlan::tatami(pitch, 4.0),
-        ppm_tag: "astroneer".to_string(),
-    })
+        StitchFillPlan::tatami(pitch, 4.0),
+        "astroneer",
+    ))
 }
 
 #[must_use]
