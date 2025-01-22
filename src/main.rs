@@ -504,7 +504,7 @@ fn my_stitcher_closure<'f>(
     env: &mut AttachGuard<'f>,
     svg_path: &str,
     erode: i32,
-) -> Result<SVGStitchableDocument<'f, 'f>, Box<dyn Error>> {
+) -> Result<SVGStitchableDocument<'f, 'f, 'static>, Box<dyn Error>> {
     let y_scale: f32 = 0.27;
 
     let doc = ParsedSVGThingy::toSVGDoc(env, svg_path)?;
