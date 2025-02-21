@@ -2,6 +2,7 @@
 name = "astroneer-embroidery"
 version = "0.1.0"
 edition = "2021"
+workspace = "../../../src/embroidery"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
