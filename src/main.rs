@@ -519,7 +519,6 @@ fn my_stitcher_closure<'f>(
 
     Ok(SVGStitchableDocument::new(
         svg,
-        pitch,
         erode,
         transform_factory,
         StitchFillPlan::tatami(pitch, 4.0),
