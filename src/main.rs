@@ -60,12 +60,12 @@ fn sylva_stitcher(
     es: &mut EmbroideryStitcher,
     env: &mut AttachGuard,
 ) -> Result<(), Box<dyn Error>> {
-    let my_stitches_for = my_stitcher_closure(env, &image_path("sylva.svg"), 2)?;
+    let my_stitches_for = my_stitcher_closure(env, &image_path("sylva.svg"))?;
 
     let mut prev_xy = None;
 
     if true {
-        let stitch_points = my_stitches_for.stitch(env, PI / 2.0, "use1", None, None, true)?;
+        let stitch_points = my_stitches_for.stitch(env, PI / 2.0, "use1", None, None, true, 2)?;
         es.stitch_multi_iter(
             stitch_points
                 .iter()
@@ -85,7 +85,7 @@ fn sylva_stitcher(
 
     {
         let stitch_points =
-            my_stitches_for.stitch(env, -PI / 6.0, "path19", Some((0.0, 50.0)), None, true)?;
+            my_stitches_for.stitch(env, -PI / 6.0, "path19", Some((0.0, 50.0)), None, true, 2)?;
         es.stitch_multi_iter(
             stitch_points
                 .iter()
@@ -110,7 +110,8 @@ fn sylva_stitcher(
     es.next_color()?;
 
     for element_name in ["text2", "path2", "path3", "path4", "path5"] {
-        let stitch_points = my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true)?;
+        let stitch_points =
+            my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true, 2)?;
         prev_xy = stitch_points.last().copied();
         es.stitch_multi_iter(stitch_points, false)?;
     }
@@ -122,15 +123,15 @@ fn desolo_stitcher(
     es: &mut EmbroideryStitcher,
     env: &mut AttachGuard,
 ) -> Result<(), Box<dyn Error>> {
-    let my_stitches_for = my_stitcher_closure(env, &image_path("desolo.svg"), 2)?;
+    let my_stitches_for = my_stitcher_closure(env, &image_path("desolo.svg"))?;
 
     if true {
-        let stitch_points = my_stitches_for.stitch(env, PI / 6.0, "path1", None, None, true)?;
+        let stitch_points = my_stitches_for.stitch(env, PI / 6.0, "path1", None, None, true, 2)?;
         es.stitch_multi_iter(stitch_points, false)?;
     }
 
     if true {
-        let stitch_points = my_stitches_for.stitch(env, PI / 6.0, "path2", None, None, true)?;
+        let stitch_points = my_stitches_for.stitch(env, PI / 6.0, "path2", None, None, true, 2)?;
         es.stitch_multi_iter(
             stitch_points
                 .iter()
@@ -150,7 +151,7 @@ fn desolo_stitcher(
 
     {
         let stitch_points =
-            my_stitches_for.stitch(env, -PI / 6.0, "path19", Some((0.0, 50.0)), None, true)?;
+            my_stitches_for.stitch(env, -PI / 6.0, "path19", Some((0.0, 50.0)), None, true, 2)?;
         es.stitch_multi_iter(stitch_points.iter().copied(), false)?;
         es.stitch_multi_iter(
             stitch_points
@@ -172,7 +173,8 @@ fn desolo_stitcher(
     let mut prev_xy = None;
 
     for element_name in ["text6", "path7", "path9", "path10", "path12", "path13"] {
-        let stitch_points = my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true)?;
+        let stitch_points =
+            my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true, 2)?;
         prev_xy = stitch_points.last().copied();
         es.stitch_multi_iter(stitch_points, false)?;
     }
@@ -184,7 +186,7 @@ fn atrox_stitcher(
     es: &mut EmbroideryStitcher,
     env: &mut AttachGuard,
 ) -> Result<(), Box<dyn Error>> {
-    let my_stitches_for = my_stitcher_closure(env, &image_path("atrox.svg"), 2)?;
+    let my_stitches_for = my_stitcher_closure(env, &image_path("atrox.svg"))?;
 
     if true {
         let stitch_points = my_stitches_for.stitch(
@@ -194,6 +196,7 @@ fn atrox_stitcher(
             Some((-100.0, -100.0)),
             None,
             true,
+            2,
         )?;
         es.stitch_multi_iter(
             stitch_points
@@ -214,7 +217,7 @@ fn atrox_stitcher(
 
     if true {
         let stitch_points =
-            my_stitches_for.stitch(env, 0.0, "circle24", Some((30.0, -100.0)), None, true)?;
+            my_stitches_for.stitch(env, 0.0, "circle24", Some((30.0, -100.0)), None, true, 2)?;
         es.stitch_multi_iter(
             stitch_points
                 .iter()
@@ -234,7 +237,7 @@ fn atrox_stitcher(
 
     {
         let stitch_points =
-            my_stitches_for.stitch(env, -PI / 6.0, "path19", Some((0.0, 50.0)), None, true)?;
+            my_stitches_for.stitch(env, -PI / 6.0, "path19", Some((0.0, 50.0)), None, true, 2)?;
         es.stitch_multi_iter(
             stitch_points
                 .iter()
@@ -258,7 +261,7 @@ fn atrox_stitcher(
         let mut prev_xy = None;
         for element_name in ["text17", "path20", "path21", "path22", "path24"] {
             let stitch_points =
-                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true)?;
+                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true, 2)?;
             prev_xy = stitch_points.last().copied();
             es.stitch_multi_iter(stitch_points, false)?;
         }
@@ -271,11 +274,18 @@ fn calidor_stitcher(
     es: &mut EmbroideryStitcher,
     env: &mut AttachGuard,
 ) -> Result<(), Box<dyn Error>> {
-    let my_stitches_for = my_stitcher_closure(env, &image_path("calidor.svg"), 2)?;
+    let my_stitches_for = my_stitcher_closure(env, &image_path("calidor.svg"))?;
 
     if true {
-        let stitch_points =
-            my_stitches_for.stitch(env, PI / 3.0, "path19", Some((-100.0, -100.0)), None, true)?;
+        let stitch_points = my_stitches_for.stitch(
+            env,
+            PI / 3.0,
+            "path19",
+            Some((-100.0, -100.0)),
+            None,
+            true,
+            2,
+        )?;
         es.stitch_multi_iter(
             stitch_points
                 .iter()
@@ -295,7 +305,7 @@ fn calidor_stitcher(
 
     {
         let stitch_points =
-            my_stitches_for.stitch(env, PI, "path26", Some((0.0, 50.0)), None, true)?;
+            my_stitches_for.stitch(env, PI, "path26", Some((0.0, 50.0)), None, true, 2)?;
         es.stitch_multi_iter(stitch_points.iter().copied(), false)?;
         es.stitch_multi_iter(
             stitch_points
@@ -321,7 +331,7 @@ fn calidor_stitcher(
             "text27", "path27", "path29", "path30", "path32", "path34", "path36",
         ] {
             let stitch_points =
-                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true)?;
+                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true, 2)?;
             prev_xy = stitch_points.last().copied();
             es.stitch_multi_iter(stitch_points, false)?;
         }
@@ -334,7 +344,7 @@ fn vesania_stitcher(
     es: &mut EmbroideryStitcher,
     env: &mut AttachGuard,
 ) -> Result<(), Box<dyn Error>> {
-    let my_stitches_for = my_stitcher_closure(env, &image_path("vesania.svg"), 2)?;
+    let my_stitches_for = my_stitcher_closure(env, &image_path("vesania.svg"))?;
 
     if true {
         let stitch_points = my_stitches_for.stitch(
@@ -344,6 +354,7 @@ fn vesania_stitcher(
             Some((-100.0, -100.0)),
             None,
             true,
+            2,
         )?;
         es.stitch_multi_iter(
             stitch_points
@@ -370,6 +381,7 @@ fn vesania_stitcher(
             Some((0.0, 50.0)),
             None,
             true,
+            2,
         )?;
         es.stitch_multi_iter(
             stitch_points
@@ -396,7 +408,7 @@ fn vesania_stitcher(
             "text5", "path6", "path8", "path9", "path11", "path12", "path13", "path14",
         ] {
             let stitch_points =
-                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true)?;
+                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true, 2)?;
             prev_xy = stitch_points.last().copied();
             es.stitch_multi_iter(stitch_points, false)?;
         }
@@ -408,7 +420,7 @@ fn novus_stitcher(
     es: &mut EmbroideryStitcher,
     env: &mut AttachGuard,
 ) -> Result<(), Box<dyn Error>> {
-    let my_stitches_for = my_stitcher_closure(env, &image_path("novus.svg"), 0)?;
+    let my_stitches_for = my_stitcher_closure(env, &image_path("novus.svg"))?;
 
     if true {
         let stitch_points = my_stitches_for.stitch(
@@ -418,6 +430,7 @@ fn novus_stitcher(
             Some((100.0, 0.0)),
             None,
             true,
+            0,
         )?;
         es.stitch_multi_iter(
             stitch_points
@@ -442,7 +455,7 @@ fn novus_stitcher(
         let mut prev_xy = None;
         for element_name in ["text5", "path5", "path7", "path8", "path9"] {
             let stitch_points =
-                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true)?;
+                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true, 0)?;
             prev_xy = stitch_points.last().copied();
             es.stitch_multi_iter(stitch_points, false)?;
         }
@@ -455,11 +468,11 @@ fn glacio_stitcher(
     es: &mut EmbroideryStitcher,
     env: &mut AttachGuard,
 ) -> Result<(), Box<dyn Error>> {
-    let my_stitches_for = my_stitcher_closure(env, &image_path("glacio.svg"), 0)?;
+    let my_stitches_for = my_stitcher_closure(env, &image_path("glacio.svg"))?;
 
     if true {
         let stitch_points =
-            my_stitches_for.stitch(env, PI / 3.0, "g1", Some((0.0, 100.0)), None, true)?;
+            my_stitches_for.stitch(env, PI / 3.0, "g1", Some((0.0, 100.0)), None, true, 0)?;
         es.stitch_multi_iter(
             stitch_points
                 .iter()
@@ -478,7 +491,7 @@ fn glacio_stitcher(
     }
 
     if true {
-        let stitch_points = my_stitches_for.stitch(env, 0.0, "path4", None, None, true)?;
+        let stitch_points = my_stitches_for.stitch(env, 0.0, "path4", None, None, true, 0)?;
         es.stitch_multi_iter(stitch_points, false)?;
     }
 
@@ -490,7 +503,7 @@ fn glacio_stitcher(
             "text5", "path6", "path7", "path9", "path10", "path11", "path12",
         ] {
             let stitch_points =
-                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true)?;
+                my_stitches_for.stitch(env, 0.0, element_name, prev_xy, None, true, 0)?;
             prev_xy = stitch_points.last().copied();
             es.stitch_multi_iter(stitch_points, false)?;
         }
@@ -503,7 +516,6 @@ fn glacio_stitcher(
 fn my_stitcher_closure<'f>(
     env: &mut AttachGuard<'f>,
     svg_path: &str,
-    erode: i32,
 ) -> Result<SVGStitchableDocument<'f, 'f, &'static str>, Box<dyn Error>> {
     let y_scale: f32 = 0.27;
 
@@ -519,7 +531,6 @@ fn my_stitcher_closure<'f>(
 
     Ok(SVGStitchableDocument::new(
         svg,
-        erode,
         transform_factory,
         StitchFillPlan::tatami(pitch, 4.0),
         "astroneer",
