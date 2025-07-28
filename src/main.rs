@@ -565,7 +565,7 @@ pub fn simple_stitcher(basename: &str) -> Result<EmbroideryStitcher, std::io::Er
             ThreadColor::new(0, 0, 0, 0, "black"),
             ThreadColor::new(0, 255, 0, 0, "red"),
         ],
-        &format!("{basename}.csv",),
+        &format!("{basename}.csv"),
     )?;
     es.set_svg_auto()?;
     Ok(es)
